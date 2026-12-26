@@ -791,6 +791,116 @@ html[data-theme="light"] .af-title{color:#8C5808}
   .auto-actions{margin-top:8px}
 }
 
+
+/* ===== v5: Cabinet-craft upgrades (mini reels, reveal, honest tiers, Web Audio, sparkline, speed pill) ===== */
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.toprow h1{margin:0 0 6px;flex:1}
+.sndbtn{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0 8px}
+.sndbtn.muted{opacity:.65}
+@media (orientation:landscape) and (max-height:520px){
+  .toprow{display:none}
+}
+
+/* Honest partial return (<1x) on Run screen and Auto-Spin modal */
+.lastspin.ls-partial{border-color:rgba(218,165,64,.42);background:rgba(218,165,64,.10);color:var(--ink-2)}
+.lastspin.ls-partial b{color:var(--warn)}
+.auto-result.ar-partial{border-color:rgba(218,165,64,.45);background:rgba(218,165,64,.10);color:#E6D3B0}
+.ar-partial-row b{color:#E6BE6A;font-size:15.5px}
+html[data-theme="light"] .auto-result.ar-partial{background:rgba(201,138,18,.10);color:#5A4633}
+html[data-theme="light"] .ar-partial-row b{color:#8C5E0A}
+
+/* Escalating win tier badges */
+.wt-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;vertical-align:middle}
+.wt-pill.wt-big{background:#F2D27A;color:#2E1A05}
+.wt-pill.wt-mega{background:linear-gradient(90deg,#F6B83A,#E0682A);color:#fff}
+.wt-pill.wt-super{background:linear-gradient(90deg,#FFE88A,#D4A437,#FF8A3D);color:#2E1A05;box-shadow:0 0 10px rgba(242,210,122,.7)}
+.wintier{font-size:28px;font-weight:900;letter-spacing:3px;text-transform:uppercase;padding:4px 18px;border-radius:999px;background:linear-gradient(180deg,#FFE88A,#D4A437);color:#2E1A05;box-shadow:0 0 24px rgba(242,210,122,.75);margin-bottom:2px}
+.wintier.wt-mega{background:linear-gradient(180deg,#FFD369,#E06A28);color:#fff}
+.wintier.wt-super{font-size:32px;background:linear-gradient(90deg,#FFF3B0,#F2D27A,#FF9F43);color:#2E1A05;box-shadow:0 0 32px rgba(255,220,120,.95)}
+.cele .houses .h .hp{display:block;font-size:11.5px;font-weight:800;color:#F2D27A;margin-top:2px}
+.cele .houses .h.show{opacity:1}
+.cele .houses .h.reveal-pop{opacity:1;animation:housePop .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes housePop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cele-skip{background:rgba(0,0,0,.35);border:1.5px solid rgba(255,244,220,.45);color:#FFF4DC;min-height:44px;padding:6px 14px;position:relative;z-index:3}
+.meter-pop{background:linear-gradient(180deg,#FFE88A,#D4A437)!important;color:#2E1A05!important;font-weight:900}
+
+/* Auto-Spin header controls: speed pill + sound */
+.auto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.auto-ctrls{display:flex;align-items:center;gap:6px}
+.speed-pill{display:inline-flex;border-radius:10px;border:1.5px solid rgba(224,180,74,.45);background:rgba(0,0,0,.22);padding:2px;gap:2px}
+html[data-theme="light"] .speed-pill{background:rgba(90,60,20,.08)}
+.speed-pill button{min-width:34px;min-height:36px;border:0;border-radius:8px;background:transparent;color:#E6D3B0;font-weight:800;font-size:13px;cursor:pointer;padding:0 7px}
+html[data-theme="light"] .speed-pill button{color:#5A4633}
+.speed-pill button[aria-pressed="true"]{background:linear-gradient(180deg,#F6D27A,#D4A437);color:#2E1A05}
+#auto-sound{min-width:40px;min-height:40px;background:rgba(0,0,0,.22);border-color:rgba(224,180,74,.45);color:#FFF6E4}
+html[data-theme="light"] #auto-sound{background:rgba(255,255,255,.7);color:#2B1D12}
+
+/* Gold border pulse on net-positive win / feature */
+.auto-card.win-pulse{animation:goldPulse .65s ease}
+@keyframes goldPulse{0%{box-shadow:0 0 0 1px #8A6420, 0 0 42px rgba(242,210,122,.85), 0 18px 40px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 1px #8A6420, 0 0 28px rgba(224,180,74,.35), 0 18px 40px rgba(0,0,0,.5)}}
+
+/* 5x3 Mini Reel Grid */
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;border-radius:14px;
+  background:linear-gradient(180deg,#150E09,#22170F);border:1.5px solid rgba(224,180,74,.42);margin:6px 0 8px}
+html[data-theme="light"] .reels{background:linear-gradient(180deg,#E8D5B2,#DFC79C);border-color:rgba(168,116,18,.45)}
+.reel-col{display:flex;flex-direction:column;gap:4px;border-radius:8px;padding:2px;transition:transform .14s ease, box-shadow .18s ease}
+.reel-col.spinning .sym{filter:blur(1.4px);opacity:.65;transform:translateY(-2px)}
+.reel-col.stopped .sym{animation:reelDrop .14s ease-out}
+@keyframes reelDrop{0%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.reel-col.tease{box-shadow:0 0 0 2px #F2D27A, 0 0 16px rgba(242,210,122,.9);background:rgba(242,210,122,.16);animation:teaseGlow .35s ease-in-out infinite alternate}
+@keyframes teaseGlow{from{box-shadow:0 0 0 2px #F2D27A, 0 0 10px rgba(242,210,122,.7)}to{box-shadow:0 0 0 2.5px #FFF3B0, 0 0 22px rgba(242,210,122,1)}}
+.sym{height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;letter-spacing:.2px;border:1px solid rgba(255,255,255,.12);user-select:none}
+.sym.s-wild{background:linear-gradient(180deg,#F6D27A,#B87C14);color:#2A1504;border-color:#FFE89E}
+.sym.s-pig1{background:linear-gradient(180deg,#E06868,#A83232);color:#FFF8F0}
+.sym.s-pig2{background:linear-gradient(180deg,#D87858,#9E4326);color:#FFF8F0}
+.sym.s-pig3{background:linear-gradient(180deg,#C87898,#8A3E5E);color:#FFF8F0}
+.sym.s-hat{background:linear-gradient(180deg,#FFE259,#D69E14);color:#2B1903;border-color:#FFF3B0}
+.sym.s-saw{background:linear-gradient(180deg,#9CB0C0,#5A6C7A);color:#FFF;border-color:#E08A3A}
+.sym.s-tool{background:linear-gradient(180deg,#3C8E7A,#225E50);color:#F0FFF8}
+.sym.s-tape{background:linear-gradient(180deg,#4A809C,#2A536A);color:#F0FAFF}
+.sym.s-hi{background:rgba(255,244,220,.14);color:#F6EAD6}
+.sym.s-lo{background:rgba(255,244,220,.07);color:#CBB89D}
+html[data-theme="light"] .sym.s-hi{background:#FFF9EE;color:#2B1D12;border-color:rgba(90,60,20,.2)}
+html[data-theme="light"] .sym.s-lo{background:rgba(255,249,238,.65);color:#5A4633;border-color:rgba(90,60,20,.14)}
+.sym.hit-win{box-shadow:0 0 0 2px #62C890, 0 0 10px rgba(98,200,144,.85);transform:scale(1.04);z-index:1}
+.sym.hit-feat{box-shadow:0 0 0 2px #FFE88A, 0 0 12px rgba(242,210,122,.95);transform:scale(1.06);z-index:1}
+
+/* Sparkline + Peak High-Water Mark */
+.peak-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(242,210,122,.16);border:1px solid rgba(242,210,122,.45);color:#F2D27A;font-size:12px;font-weight:800}
+html[data-theme="light"] .peak-pill{background:rgba(212,164,55,.16);color:#7A5108;border-color:rgba(168,116,18,.4)}
+.auto-spark{height:32px;margin:5px 0 4px;border-radius:9px;background:rgba(0,0,0,.18);padding:2px 4px}
+html[data-theme="light"] .auto-spark{background:rgba(255,255,255,.55)}
+.spark-svg{width:100%;height:100%;display:block}
+.log-spark{margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.log-spark .spark-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.log-spark .spark-svg{height:44px}
+
+/* Portrait compact spacing inside Auto modal so everything fits cleanly on 430x932 */
+.auto-card{padding:12px 14px 12px}
+.auto-num{font-size:38px;margin:0 0 4px}
+.auto-meta{gap:3px;font-size:13px}
+.am-money{gap:10px;align-items:center}
+.auto-prog{margin:6px 0}
+.auto-result{min-height:54px;padding:8px 10px;margin:6px 0;font-size:16px}
+.auto-actions{margin-top:8px}
+
+/* Landscape 932x430: crisp 2-column cabinet modal with zero clipping */
+@media (orientation:landscape) and (max-height:520px){
+  .auto{padding:6px 12px}
+  .auto-card{width:min(820px,100%);padding:8px 14px 10px}
+  .auto-head{margin-bottom:4px}
+  .auto-body{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:center}
+  .auto-num{font-size:30px;margin:0 0 4px}
+  .reels{margin:4px 0 0;padding:6px;gap:4px}
+  .sym{height:26px;font-size:10.5px}
+  .auto-spark{height:26px;margin:4px 0}
+  .auto-prog{margin:4px 0}
+  .auto-result{min-height:46px;margin:4px 0;padding:6px 8px;font-size:14.5px}
+  .auto-count-lab{margin-bottom:4px;font-size:12px}
+  .auto-actions{margin-top:6px}
+  .auto-actions .btn{min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -808,7 +918,7 @@ html[data-theme="light"] .af-title{color:#8C5808}
 </defs></svg>
 
 <header class="top">
-  <h1>Tier Ladder Sim <span class="sub">Huff N' Puff · Est. RNG</span></h1>
+  <div class="toprow"><h1>Tier Ladder Sim <span class="sub">Huff N' Puff · Est. RNG</span></h1><button class="sndbtn" id="hdr-sound" aria-pressed="true" aria-label="Sound on — tap to mute">🔊</button></div>
   <div class="seg" role="group" aria-label="Game">
     <button id="g-lots" data-game="lots" aria-pressed="true">Huff n' Lots of Puff</button>
     <button id="g-more" data-game="more" aria-pressed="false">Huff n' More Puff</button>
@@ -930,6 +1040,7 @@ html[data-theme="light"] .af-title{color:#8C5808}
       <h2>Session summary</h2>
       <p class="note" id="log-scope"></p>
       <div class="stats" id="log-stats"></div>
+      <div class="log-spark" id="log-spark"></div>
       <h3>Features by tier</h3>
       <div id="log-fbt"></div>
       <h3>Walk-rule compliance</h3>
@@ -963,6 +1074,7 @@ html[data-theme="light"] .af-title{color:#8C5808}
       <div class="seg wood" style="background:var(--surface-2)" id="theme-seg">
         <button data-theme-set="auto">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button>
       </div>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="opt-sound" checked> Sound effects (offline Web Audio)</label>
       <label class="switch" style="margin-top:10px"><input type="checkbox" id="opt-art" checked> Official artwork</label>
       <div class="artthumbs" id="art-thumbs" aria-hidden="true"><figure><img id="art-thumb-lots" alt="" decoding="async"><figcaption>Lots of Puff</figcaption></figure><figure><img id="art-thumb-more" alt="" decoding="async"><figcaption>More Puff</figcaption></figure></div>
       <label class="switch" style="margin-top:10px"><input type="checkbox" id="opt-hardwall" checked> Lots of Puff: lock spins at the 83 hard wall</label>
@@ -1067,12 +1179,14 @@ html[data-theme="light"] .af-title{color:#8C5808}
   <canvas id="cele-canvas"></canvas>
   <div class="floaties" id="cele-float"></div>
   <div class="inner">
+    <div class="wintier" id="cele-tier" hidden></div>
     <div class="fname" id="cele-name">Feature</div>
     <div class="houses" id="cele-houses"></div>
     <div class="winlab">WIN</div>
     <div class="winamt num" id="cele-amt">$0.00</div>
     <div class="multb num" id="cele-mult">0.0×</div>
     <div class="rec" id="cele-rec"></div>
+    <button class="btn sm cele-skip" id="cele-skip" hidden>Skip reveal</button>
     <button class="btn pri cont" id="cele-cont">Continue</button>
     <div class="cele-auto" id="cele-auto" hidden>
       <button class="btn pri" id="cele-auto-cont">Continue Auto-Spin</button>
@@ -1081,21 +1195,39 @@ html[data-theme="light"] .af-title{color:#8C5808}
   </div>
 </div>
 <div class="auto" id="auto" hidden role="dialog" aria-modal="true" aria-labelledby="auto-num">
-  <div class="auto-card">
-    <div class="auto-kicker">Auto-Spin</div>
-    <div class="auto-num" id="auto-num">SPIN #1</div>
-    <div class="auto-tierpill" id="auto-tierpill" hidden></div>
-    <div class="auto-meta" id="auto-meta"></div>
-    <div class="auto-prog" id="auto-prog"></div>
-    <div class="auto-result" id="auto-result" aria-live="polite"></div>
-    <div class="auto-count" id="auto-count">
-      <div class="auto-count-lab" id="auto-count-lab">Next spin in 2s…</div>
-      <div class="auto-bar"><i id="auto-bar"></i></div>
+  <div class="auto-card" id="auto-card">
+    <div class="auto-head">
+      <div class="auto-kicker">Auto-Spin</div>
+      <div class="auto-ctrls">
+        <div class="speed-pill" id="auto-speed" role="group" aria-label="Spin speed">
+          <button type="button" data-sp="1" aria-pressed="false">1s</button>
+          <button type="button" data-sp="2" aria-pressed="true">2s</button>
+          <button type="button" data-sp="3" aria-pressed="false">3s</button>
+        </div>
+        <button type="button" class="sndbtn" id="auto-sound" aria-pressed="true" aria-label="Sound on — tap to mute">🔊</button>
+      </div>
     </div>
-    <div class="auto-final" id="auto-final" hidden></div>
-    <div class="auto-actions">
-      <button class="btn sm" id="auto-pause">Pause</button>
-      <button class="btn sm auto-walk" id="auto-walk">Walk Away</button>
+    <div class="auto-body">
+      <div class="auto-left">
+        <div class="auto-num" id="auto-num">SPIN #1</div>
+        <div class="auto-tierpill" id="auto-tierpill" hidden></div>
+        <div class="reels" id="auto-reels" aria-label="5 by 3 slot reels"></div>
+      </div>
+      <div class="auto-right">
+        <div class="auto-meta" id="auto-meta"></div>
+        <div class="auto-spark" id="auto-spark"></div>
+        <div class="auto-prog" id="auto-prog"></div>
+        <div class="auto-result" id="auto-result" aria-live="polite"></div>
+        <div class="auto-count" id="auto-count">
+          <div class="auto-count-lab" id="auto-count-lab">Next spin in 2s…</div>
+          <div class="auto-bar"><i id="auto-bar"></i></div>
+        </div>
+        <div class="auto-final" id="auto-final" hidden></div>
+        <div class="auto-actions">
+          <button class="btn sm" id="auto-pause">Pause</button>
+          <button class="btn sm auto-walk" id="auto-walk">Walk Away</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1414,11 +1546,62 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
       }
     }
 
-    if (totalMult <= 0) return { winC: 0, mult: 0, lineSummary: '' };
+    // Honest tease detection from the actual rolled cols 0..3 (never alters RNG)
+    let hats03 = 0, saws03 = 0;
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 3; r++) {
+        if (grid[c][r] === 'HAT') hats03++;
+        else if (grid[c][r] === 'SAW') saws03++;
+      }
+    }
+    const tease = hats03 >= 4 ? 'hats' : saws03 >= 2 ? 'saws' : null;
+
+    if (totalMult <= 0) return { winC: 0, mult: 0, lineSummary: '', grid, winCells: [], tease };
     const winC = Math.max(1, Math.round(betC * totalMult));
     hits.sort((a, b) => b.pay - a.pay);
+    const cellSet = new Set();
+    const winCells = [];
+    for (let i = 0; i < hits.length; i++) {
+      const h = hits[i];
+      for (let c = 0; c < h.len; c++) {
+        for (let r = 0; r < 3; r++) {
+          if (grid[c][r] === h.sym || grid[c][r] === 'WOLF') {
+            const k = c + ',' + r;
+            if (!cellSet.has(k)) { cellSet.add(k); winCells.push([c, r]); }
+          }
+        }
+      }
+    }
     const top = hits.slice(0, 2).map((h) => h.len + '× ' + SYM_NAMES[h.sym] + (h.ways > 1 ? ' (' + h.ways + 'w)' : '')).join(', ');
-    return { winC, mult: winC / betC, lineSummary: top };
+    return { winC, mult: winC / betC, lineSummary: top, grid, winCells, tease };
+  }
+
+  // Build an authentic 5x3 trigger grid showing the scatter symbols that triggered a feature
+  function buildFeatureGrid(cfg, scatterSym, count) {
+    const grid = new Array(5);
+    for (let r = 0; r < 5; r++) {
+      const col = new Array(3);
+      const strip = cfg.reels[r];
+      for (let row = 0; row < 3; row++) {
+        let s = pickWeighted(strip).s;
+        if (s === 'HAT' || s === 'SAW') s = PAY_SYMS[randInt(6)];
+        col[row] = s;
+      }
+      grid[r] = col;
+    }
+    const picked = new Set();
+    const n = Math.min(15, Math.max(3, count));
+    while (picked.size < n) picked.add(randInt(15));
+    const winCells = [];
+    let c03 = 0;
+    picked.forEach((pos) => {
+      const c = Math.floor(pos / 3), r = pos % 3;
+      grid[c][r] = scatterSym;
+      winCells.push([c, r]);
+      if (c < 4) c03++;
+    });
+    const tease = scatterSym === 'HAT' ? (c03 >= 4 ? 'hats' : null) : (c03 >= 2 ? 'saws' : null);
+    return { grid, winCells, tease };
   }
 
   // Upgrade a frame on the 5x3 (15-cell) grid; returns overflow multiplier if cell already maxed
@@ -1474,6 +1657,7 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
     let meterWinC = 0;
 
     const lvlKey = ['', 'straw', 'wood', 'mansion', 'palace'];
+    const tierCents = { straw: 0, wood: 0, mansion: 0, palace: 0 };
     for (let i = 0; i < 15; i++) {
       const lv = frames[i];
       if (!lv) continue;
@@ -1482,14 +1666,24 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
       const pick = pickWeighted(cfg.houses[key]);
       if (pick.meter) {
         meters[pick.meter]++;
-        meterWinC += resolveMeterC(pick.meter, denom, gameTags);
+        const mc = resolveMeterC(pick.meter, denom, gameTags);
+        meterWinC += mc;
+        tierCents[key] += mc;
       } else {
-        houseWinC += Math.round(betC * pick.m);
+        const hc = Math.round(betC * pick.m);
+        houseWinC += hc;
+        tierCents[key] += hc;
       }
     }
 
     const overflowC = Math.round(betC * overflowMult);
-    const baseC = houseWinC + overflowC + baseLineInBonusC;
+    const extraC = overflowC + baseLineInBonusC;
+    // Attribute bonus spin line/overflow wins to the highest house tier hit
+    if (extraC > 0) {
+      const highest = ['palace', 'mansion', 'wood', 'straw'].find((k) => counts[k] > 0) || 'straw';
+      tierCents[highest] += extraC;
+    }
+    const baseC = houseWinC + extraC;
     const totalWinC = baseC + meterWinC;
     return {
       feature: meta.featureName,
@@ -1498,6 +1692,7 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
       meterC: meterWinC,
       meters,
       counts,
+      tierCents,
       detail: totalSpins + ' FS' + (retriggers ? ' (+' + retriggers + ' retrig)' : '')
     };
   }
@@ -1647,34 +1842,39 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
       const t3 = t2 + cfg.triggers.superWheel;
       if (r < t1) {
         const f = triggerLotsFeature('freeSpins', betC, denom, gameTags);
-        return Object.assign({ type: 'feature', mult: f.winC / betC }, f);
+        const fg = buildFeatureGrid(cfg, 'HAT', Math.min(8, Math.max(6, (f.counts && f.counts.hats) || 6)));
+        return Object.assign({ type: 'feature', mult: f.winC / betC }, f, fg);
       }
       if (r < t2) {
         const f = triggerLotsFeature('buzzSaw', betC, denom, gameTags);
-        return Object.assign({ type: 'feature', mult: f.winC / betC }, f);
+        const fg = buildFeatureGrid(cfg, 'SAW', Math.min(5, Math.max(3, (f.counts && f.counts.saws) || 3)));
+        return Object.assign({ type: 'feature', mult: f.winC / betC }, f, fg);
       }
       if (r < t3) {
         const f = triggerLotsFeature('superWheel', betC, denom, gameTags);
-        return Object.assign({ type: 'feature', mult: f.winC / betC }, f);
+        const fg = buildFeatureGrid(cfg, 'SAW', Math.min(5, Math.max(3, (f.counts && f.counts.saws) || 3)));
+        return Object.assign({ type: 'feature', mult: f.winC / betC }, f, fg);
       }
     } else {
       const t1 = cfg.triggers.freeSpins;
       const t2 = t1 + cfg.triggers.wheel;
       if (r < t1) {
         const f = triggerMoreFeature('freeSpins', betC, denom, gameTags);
-        return Object.assign({ type: 'feature', mult: f.winC / betC }, f);
+        const fg = buildFeatureGrid(cfg, 'HAT', Math.min(8, Math.max(6, (f.counts && f.counts.hats) || 6)));
+        return Object.assign({ type: 'feature', mult: f.winC / betC }, f, fg);
       }
       if (r < t2) {
         const f = triggerMoreFeature('wheel', betC, denom, gameTags);
-        return Object.assign({ type: 'feature', mult: f.winC / betC }, f);
+        const fg = buildFeatureGrid(cfg, 'SAW', Math.min(5, Math.max(3, (f.counts && f.counts.saws) || 3)));
+        return Object.assign({ type: 'feature', mult: f.winC / betC }, f, fg);
       }
     }
 
     const base = spinBaseGrid(cfg, betC);
     if (base.winC > 0) {
-      return { type: 'line', winC: base.winC, mult: base.mult, lineSummary: base.lineSummary };
+      return { type: 'line', winC: base.winC, mult: base.mult, lineSummary: base.lineSummary, grid: base.grid, winCells: base.winCells, tease: base.tease };
     }
-    return { type: 'blank', winC: 0, mult: 0, lineSummary: '' };
+    return { type: 'blank', winC: 0, mult: 0, lineSummary: '', grid: base.grid, winCells: [], tease: base.tease };
   }
 
   root.RNG_ENGINE = {
@@ -1683,6 +1883,79 @@ function clone(o) { return JSON.parse(JSON.stringify(o)); }
     FALLBACK_METERS_C,
     CONFIG
   };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Offline Web Audio cabinet sound effects (zero external files, graceful no-op) */
+'use strict';
+(function (root) {
+  let ctx = null;
+  let on = true;
+
+  function ensure() {
+    if (!on) return null;
+    try {
+      const AC = root.AudioContext || root.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    } catch (e) { return null; }
+  }
+
+  function tone(freq, dur, type, gainPeak, delay, endFreq) {
+    const c = ensure();
+    if (!c) return;
+    try {
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainPeak || 0.08, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+
+  const SOUND = {
+    enabled() { return on; },
+    setEnabled(v) { on = !!v; if (on) ensure(); },
+    unlock() { ensure(); },
+    reelStop(col) {
+      tone(170 + (col || 0) * 22, 0.045, 'triangle', 0.06, 0, 110);
+    },
+    tease() {
+      tone(420, 0.30, 'sine', 0.06, 0, 760);
+      tone(630, 0.28, 'triangle', 0.035, 0.04, 1080);
+    },
+    partial() {
+      // Soft neutral wooden tap — never a celebratory chime
+      tone(240, 0.055, 'sine', 0.045, 0, 195);
+    },
+    win(mult) {
+      const notes = mult >= 15 ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+      notes.forEach((f, i) => tone(f, 0.14, 'triangle', 0.075, i * 0.055));
+    },
+    housePop(idx) {
+      const base = [392, 493.88, 587.33, 783.99][Math.min(3, idx || 0)];
+      tone(base, 0.16, 'triangle', 0.085, 0, base * 1.06);
+      tone(base * 2, 0.12, 'sine', 0.035, 0.03);
+    },
+    meterPop() {
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(f, 0.14, 'sine', 0.06, i * 0.05));
+    },
+    fanfare(lvl) {
+      const chord = lvl >= 2 ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440, 554.37, 659.25, 880];
+      chord.forEach((f, i) => tone(f, 0.35, 'triangle', 0.065, i * 0.05));
+    }
+  };
+
+  root.SOUND = SOUND;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 const ART = {
@@ -1698,7 +1971,7 @@ const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
 function freshState() {
   return {
-    v: 2, theme: 'dark', art: true, game: 'lots', bankrollC: 30000, hardWallLock: true,
+    v: 2, theme: 'dark', art: true, sound: true, autoSpeed: 2, game: 'lots', bankrollC: 30000, hardWallLock: true,
     tags: { lots: GAMES.lots.defaultTags(), more: GAMES.more.defaultTags() },
     tagsUpdated: { lots: null, more: null },
     houseVals: { lots: { straw: 0, wood: 0, mansion: 0, palace: 0 }, more: { straw: 0, wood: 0, mansion: 0 } },
@@ -1799,7 +2072,7 @@ function refreshLock(ss) {
 function startSession(game, strat, startC) {
   const ss = {
     id: uid('s'), game, strategyId: strat.id, strategyName: strat.name, tiers: clone(strat.tiers),
-    startC, bankC: startC, tierIdx: 0, events: [], undo: [], lock: null, ended: false,
+    startC, bankC: startC, peakC: startC, curve: [startC], tierIdx: 0, events: [], undo: [], lock: null, ended: false,
     walkCleared: strat.tiers.map(() => false), wallCleared: false, compliance: [], startedAt: new Date().toISOString()
   };
   logEvent(ss, { kind: 'start', tier: 0, betC: 0, winC: 0, startC });
@@ -1813,6 +2086,14 @@ function recordSpin(ss, type, winC, extra) {
   const t = curTier(ss);
   const bet = tierBetC(t);
   ss.bankC += -bet + (winC || 0);
+  if (ss.peakC == null || ss.bankC > ss.peakC) ss.peakC = ss.bankC;
+  if (!Array.isArray(ss.curve)) ss.curve = [ss.startC];
+  ss.curve.push(ss.bankC);
+  if (ss.curve.length > 320) {
+    // Compact older half while preserving start, peak, and recent 160 points
+    const head = ss.curve.slice(0, 160).filter((_, i) => i % 2 === 0);
+    ss.curve = head.concat(ss.curve.slice(160));
+  }
   const e = Object.assign({ kind: 'spin', type, tier: ss.tierIdx, denom: t.denom, betC: bet, winC: winC || 0 }, extra || {});
   if (type === 'feature') {
     e.recoveredTier = winC >= tierCostC(t);
@@ -1892,6 +2173,7 @@ function recordSimOutcome(ss, res, extra) {
       baseC: res.baseC,
       meterC: res.meterC,
       detail: res.detail,
+      tierCents: res.tierCents || null,
       tierCostC: tc,
       ladderCostC: lc,
       bandLabel: band ? band.label : null,
@@ -1916,7 +2198,8 @@ function doSimSpin() {
   const res = RNG_ENGINE.spinOnce(ss.game, tierBetC(t), t.denom, S.tags[ss.game]);
   const e = recordSimOutcome(ss, res);
   refreshLock(ss); save();
-  return e;
+  // Attach transient visual reel data without bloating localStorage
+  return Object.assign({}, e, { grid: res.grid || null, winCells: res.winCells || [], tease: res.tease || null, tierCents: res.tierCents || e.tierCents || null });
 }
 
 function doSimBatch(n) {
@@ -2011,14 +2294,76 @@ function summarize(ss) {
       recovered: feats.some((e) => e.recoveredTier), bestMult: feats.reduce((m, e) => Math.max(m, e.mult || 0), 0) };
   });
   const comp = ss.compliance || [];
+  let peakC = ss.peakC != null ? ss.peakC : ss.startC;
+  let curve = Array.isArray(ss.curve) && ss.curve.length ? ss.curve : [ss.startC];
+  if (curve.length === 1 && spins.length > 0) {
+    curve = [ss.startC];
+    for (const e of spins) { curve.push(e.bankC); if (e.bankC > peakC) peakC = e.bankC; }
+  }
   return {
-    spins: spins.length, coinInC: coinIn, wonC: won, netC: won - coinIn, startC: ss.startC, endC: ss.bankC,
+    spins: spins.length, coinInC: coinIn, wonC: won, netC: won - coinIn, startC: ss.startC, endC: ss.bankC, peakC, curve,
     features: spins.filter((e) => e.type === 'feature').length,
     longestNoWin: blankNoWin, longestNoFeature: blankNoFeat, byTier,
     locks: ss.events.filter((e) => e.kind === 'lock').length,
     compliant: comp.filter((c) => c.compliant).length, overrides: comp.filter((c) => !c.compliant).length,
     unresolvedLocks: ss.events.filter((e) => e.kind === 'lock').length - comp.length
   };
+}
+
+/* ---------- shared helpers: win tiers, bankroll sparkline, sound sync ---------- */
+function winTierInfo(mult) {
+  if (mult >= 100) return { id: 'super', label: 'SUPER WIN', lvl: 2 };
+  if (mult >= 40) return { id: 'mega', label: 'MEGA WIN', lvl: 1 };
+  if (mult >= 15) return { id: 'big', label: 'BIG WIN', lvl: 1 };
+  return { id: 'normal', label: '', lvl: 0 };
+}
+
+function sparklineSVG(curve, startC, w, h) {
+  const pts = Array.isArray(curve) && curve.length ? curve : [startC || 0];
+  const W = w || 220, H = h || 36, pad = 4;
+  let min = startC, max = startC;
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i] < min) min = pts[i];
+    if (pts[i] > max) max = pts[i];
+  }
+  const span = Math.max(100, max - min);
+  const yOf = (v) => pad + (H - pad * 2) * (1 - (v - min) / span);
+  const xOf = (i) => pts.length <= 1 ? W - pad : pad + ((W - pad * 2) * i) / (pts.length - 1);
+  const baseY = yOf(startC).toFixed(1);
+  const last = pts[pts.length - 1];
+  const up = last >= startC;
+  const stroke = up ? '#62C890' : '#F0705F';
+  const fill = up ? 'rgba(98,200,144,0.16)' : 'rgba(240,112,95,0.15)';
+  const coords = pts.map((v, i) => xOf(i).toFixed(1) + ',' + yOf(v).toFixed(1));
+  const area = coords.join(' ') + ' ' + xOf(pts.length - 1).toFixed(1) + ',' + (H - pad) + ' ' + xOf(0).toFixed(1) + ',' + (H - pad);
+  const lx = xOf(pts.length - 1).toFixed(1), ly = yOf(last).toFixed(1);
+  return '<svg class="spark-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<line x1="' + pad + '" y1="' + baseY + '" x2="' + (W - pad) + '" y2="' + baseY + '" stroke="rgba(242,210,122,0.35)" stroke-width="1" stroke-dasharray="3 3"/>' +
+    (pts.length > 1 ? '<polygon points="' + area + '" fill="' + fill + '"/>' : '') +
+    (pts.length > 1 ? '<polyline points="' + coords.join(' ') + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+    '<circle cx="' + lx + '" cy="' + ly + '" r="3.2" fill="' + stroke + '" stroke="#FFF6E4" stroke-width="1"/>' +
+    '</svg>';
+}
+
+function syncSoundUI() {
+  const on = S.sound !== false;
+  if (window.SOUND) SOUND.setEnabled(on);
+  for (const id of ['hdr-sound', 'auto-sound']) {
+    const el = $(id);
+    if (!el) continue;
+    el.setAttribute('aria-pressed', String(on));
+    el.setAttribute('aria-label', on ? 'Sound on — tap to mute' : 'Sound muted — tap to unmute');
+    el.textContent = on ? '🔊' : '🔇';
+    el.classList.toggle('muted', !on);
+  }
+  const opt = $('opt-sound');
+  if (opt) opt.checked = on;
+}
+function toggleSound() {
+  S.sound = S.sound === false ? true : false;
+  save();
+  syncSoundUI();
+  if (S.sound && window.SOUND) SOUND.unlock();
 }
 
 /* UI: rendering for header, status, tiers, run, tags, info, sheets */
@@ -2339,9 +2684,17 @@ function renderLastSpin(ss) {
     el.className = 'lastspin ls-feat';
     el.innerHTML = '<span><b>FEATURE · ' + esc(last.feature || 'Bonus') + '</b>' + (last.detail ? ' · ' + esc(last.detail) : '') + '</span><b class="money num">+' + fmt(last.winC) + ' (' + fmtX(last.mult || multiple(last.winC, last.betC)) + ')</b>';
   } else if (last.type === 'line') {
-    el.className = 'lastspin ls-line';
     const mult = last.mult != null ? last.mult : multiple(last.winC, last.betC);
-    el.innerHTML = '<span><b>Line hit</b>' + (last.lineSummary ? ' · ' + esc(last.lineSummary) : '') + '</span><b class="money num">+' + fmt(last.winC) + ' (' + fmtX(mult) + ')</b>';
+    if (last.winC < last.betC) {
+      const netC = last.winC - last.betC;
+      el.className = 'lastspin ls-partial';
+      el.innerHTML = '<span><b>Partial return</b>' + (last.lineSummary ? ' · ' + esc(last.lineSummary) : '') + '</span><span class="money num">+' + fmt(last.winC) + ' (' + fmtSigned(netC) + ' net)</span>';
+    } else {
+      el.className = 'lastspin ls-line';
+      const wt = winTierInfo(mult);
+      const badge = wt.label ? '<span class="wt-pill wt-' + wt.id + '">' + wt.label + '</span> ' : '';
+      el.innerHTML = '<span>' + badge + '<b>Line hit</b>' + (last.lineSummary ? ' · ' + esc(last.lineSummary) : '') + '</span><b class="money num">+' + fmt(last.winC) + ' (' + fmtX(mult) + ')</b>';
+    }
   } else {
     el.className = 'lastspin ls-blank';
     el.innerHTML = '<span>Blank spin</span><span class="money num">−' + fmt(last.betC) + '</span>';
@@ -2553,7 +2906,7 @@ function renderLog() {
   const ss = viewedSession();
   const stats = $('log-stats');
   if (!ss) {
-    $('log-scope').textContent = 'No sessions yet.'; stats.innerHTML = ''; $('log-fbt').innerHTML = ''; $('log-comp').innerHTML = ''; $('log-list').innerHTML = '';
+    $('log-scope').textContent = 'No sessions yet.'; stats.innerHTML = ''; if ($('log-spark')) $('log-spark').innerHTML = ''; $('log-fbt').innerHTML = ''; $('log-comp').innerHTML = ''; $('log-list').innerHTML = '';
   } else {
     const m = summarize(ss);
     $('log-scope').innerHTML = '<b>' + esc(ss.strategyName) + '</b> · ' + esc(GAMES[ss.game].name) + ' · ' + new Date(ss.startedAt).toLocaleString() + (ss.ended ? ' · ended' : ' · in progress') + (logView ? ' <button class="linkbtn" id="log-back">Show current</button>' : '');
@@ -2561,6 +2914,9 @@ function renderLog() {
     stats.innerHTML = [['Total coin-in', fmt(m.coinInC)], ['Total won', fmt(m.wonC)], ['Net', fmtSigned(m.netC), m.netC > 0 ? 'pos' : m.netC < 0 ? 'neg' : ''], ['Spins', m.spins], ['Features', m.features], ['Bankroll', fmt(m.endC)],
       ['Max dry (no win)', m.longestNoWin], ['Max dry (no feat)', m.longestNoFeature], ['Start', fmt(m.startC)]]
       .map((x) => '<div><b' + (x[2] ? ' class="' + x[2] + '"' : '') + '>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+    if ($('log-spark')) {
+      $('log-spark').innerHTML = '<div class="spark-head"><span>Bankroll curve</span><span class="peak-pill">Peak <b class="money num">' + fmt(m.peakC) + '</b></span></div>' + sparklineSVG(m.curve, m.startC, 340, 44);
+    }
     $('log-fbt').innerHTML = '<table class="leaveb"><tr><th>Tier</th><th>Bet</th><th>Spins</th><th>Features</th><th>Feature wins</th><th>Best ×</th></tr>' +
       m.byTier.map((b) => '<tr><td>' + b.tier + (b.recovered ? ' ✓' : '') + '</td><td>' + fmt(b.betC) + '</td><td>' + b.spins + '</td><td>' + b.features + '</td><td>' + fmt(b.featureWinC) + '</td><td>' + (b.bestMult ? fmtX(b.bestMult) : '—') + '</td></tr>').join('') + '</table><p class="small">✓ = a feature recovered that tier’s cost.</p>';
     $('log-comp').innerHTML = '<p class="note num">Stop rules hit: ' + m.locks + ' · compliant decisions (walked / moved tier): ' + m.compliant + ' · overrides (non-compliant): ' + m.overrides + '</p>' +
@@ -2639,25 +2995,58 @@ async function copyText(text) {
 }
 
 /* ---------- celebration ---------- */
-let celeRAF = 0, celeTimers = [];
+let celeRAF = 0, celeRollRAF = 0, celeTimers = [], celeRevealing = false, celeFinishFn = null;
 const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function celeLevel(mult) { return mult >= 100 ? 2 : mult >= 40 ? 1 : 0; }
+function rollAmount(el, fromC, toC, dur) {
+  cancelAnimationFrame(celeRollRAF);
+  if (reduced() || dur <= 0) { el.textContent = fmt(toC); return; }
+  const t0 = performance.now();
+  const tick = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = fmt(Math.round(fromC + (toC - fromC) * (1 - Math.pow(1 - p, 3))));
+    if (p < 1 && !$('cele').hidden) celeRollRAF = requestAnimationFrame(tick);
+  };
+  celeRollRAF = requestAnimationFrame(tick);
+}
+function finishCeleReveal() {
+  if (!celeRevealing) return;
+  celeTimers.forEach(clearTimeout); celeTimers = [];
+  cancelAnimationFrame(celeRollRAF);
+  celeRevealing = false;
+  if (celeFinishFn) { const fn = celeFinishFn; celeFinishFn = null; fn(); }
+}
 function celebrate(e, ss) {
   const cele = $('cele');
   const g = GAMES[ss.game];
   const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
-  const lvl = celeLevel(mult);
-  cele.className = 'cele lvl' + lvl; cele.dataset.level = String(lvl); cele.dataset.game = ss.game; $('cele-art').style.backgroundImage = 'url("' + ART[ss.game].cele + '")'; cele.hidden = false;
+  const wt = winTierInfo(mult);
+  const lvl = wt.lvl;
+  cele.className = 'cele lvl' + lvl + (wt.id !== 'normal' ? ' wt-' + wt.id : '');
+  cele.dataset.level = String(lvl); cele.dataset.game = ss.game;
+  $('cele-art').style.backgroundImage = 'url("' + ART[ss.game].cele + '")';
+  cele.hidden = false;
   $('cele-name').textContent = (e.feature || 'Feature') + ' · ' + g.short;
+  const tierEl = $('cele-tier');
+  if (tierEl) {
+    if (wt.label) { tierEl.textContent = wt.label; tierEl.className = 'wintier wt-' + wt.id; tierEl.hidden = false; }
+    else { tierEl.hidden = true; tierEl.textContent = ''; }
+  }
   const counts = e.counts || {};
-  $('cele-houses').innerHTML = g.houses.map((k) => '<div class="h' + ((counts[k] || 0) > 0 ? ' won' : ' zero') + '" data-house="' + k + '" data-count="' + (counts[k] || 0) + '"><svg aria-hidden="true"><use href="#h-' + k + '"/></svg><span>' + HOUSE_LABEL[k] + '</span><em>×' + (counts[k] || 0) + '</em></div>').join('');
+  const tc = e.tierCents || null;
+  $('cele-houses').innerHTML = g.houses.map((k) => {
+    const cnt = counts[k] || 0;
+    const prize = tc && tc[k] > 0 ? '<small class="hp money num">+' + fmt(tc[k]) + '</small>' : '';
+    return '<div class="h' + (cnt > 0 ? ' won' : ' zero') + '" data-house="' + k + '" data-count="' + cnt + '"><svg aria-hidden="true"><use href="#h-' + k + '"/></svg><span>' + HOUSE_LABEL[k] + '</span><em>×' + cnt + '</em>' + prize + '</div>';
+  }).join('');
   celeTimers.forEach(clearTimeout); celeTimers = [];
-  const hs = qa('#cele-houses .h');
-  hs.forEach((h, i) => celeTimers.push(setTimeout(() => h.classList.add('show'), reduced() ? 0 : 250 + i * (lvl === 2 ? 380 : 300))));
-  // floating badges
+  cancelAnimationFrame(celeRollRAF);
+
+  // floating badges + meters
   const fl = $('cele-float'); fl.innerHTML = '';
   const badges = [];
-  for (const m of METERS) for (let i = 0; i < ((e.meters || {})[m] || 0); i++) badges.push(['meter', METER_LABEL[m].toUpperCase()]);
+  const meterNames = [];
+  for (const m of METERS) for (let i = 0; i < ((e.meters || {})[m] || 0); i++) { badges.push(['meter', METER_LABEL[m].toUpperCase()]); meterNames.push(METER_LABEL[m]); }
   for (let i = 0; i < Math.min(counts.hats || 0, 6); i++) badges.push(['hat', 'HAT']);
   for (let i = 0; i < Math.min(counts.saws || 0, 6); i++) badges.push(['hat', 'SAW']);
   const coins = [6, 12, 22][lvl];
@@ -2671,18 +3060,81 @@ function celebrate(e, ss) {
     s.style.animationDelay = (Math.random() * 1.5) + 's';
     fl.appendChild(s);
   });
-  // roll-up
-  const amt = $('cele-amt'); const target = e.winC;
+
+  const amt = $('cele-amt');
+  const target = e.winC || 0;
   $('cele-mult').textContent = fmtX(mult);
-  if (reduced()) amt.textContent = fmt(target);
-  else {
-    const t0 = performance.now(), dur = [700, 1100, 1600][lvl];
-    const tick = (now) => { const p = Math.min(1, (now - t0) / dur); amt.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1 && !cele.hidden) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }
-  $('cele-rec').innerHTML = (e.recoveredTier != null ? recBadge(e.recoveredTier, 'Tier cost', e.winC, e.tierCostC != null ? e.tierCostC : 0) : '') +
+  $('cele-rec').innerHTML =
+    meterNames.map((m) => '<span class="tag ok meter-pop">' + esc(m.toUpperCase()) + ' METER</span>').join('') +
+    (e.recoveredTier != null ? recBadge(e.recoveredTier, 'Tier cost', e.winC, e.tierCostC != null ? e.tierCostC : 0) : '') +
     (e.recoveredLadder != null ? recBadge(e.recoveredLadder, 'Full ladder', e.winC, e.ladderCostC != null ? e.ladderCostC : 0) : '') +
     (e.bandLabel ? '<span class="tag ' + (e.bandWalk ? 'bad' : 'warn') + '">' + esc(e.bandLabel) + '</span>' : '');
+
+  const hs = qa('#cele-houses .h');
+  const skipBtn = $('cele-skip');
+
+  const finalize = () => {
+    hs.forEach((h) => h.classList.add('show'));
+    amt.textContent = fmt(target);
+    if (skipBtn) skipBtn.hidden = true;
+    celeRevealing = false;
+    celeFinishFn = null;
+  };
+
+  if (reduced()) {
+    finalize();
+    if (window.SOUND && wt.lvl > 0) SOUND.fanfare(wt.lvl);
+  } else {
+    // Compute step-by-step prize increments per house tier
+    const weights = { straw: 1, wood: 3, mansion: 10, palace: 25 };
+    let totalW = 0;
+    const hitIdx = [];
+    g.houses.forEach((k, i) => { if ((counts[k] || 0) > 0) { hitIdx.push(i); totalW += (counts[k] || 0) * weights[k]; } });
+    const stepAdd = g.houses.map((k) => {
+      if (tc && tc[k] > 0) return tc[k];
+      if (!totalW || !(counts[k] || 0)) return 0;
+      return Math.round(target * (((counts[k] || 0) * weights[k]) / totalW));
+    });
+
+    amt.textContent = fmt(0);
+    celeRevealing = true;
+    celeFinishFn = finalize;
+    if (skipBtn) skipBtn.hidden = false;
+
+    let running = 0;
+    let tDelay = 200;
+    if (hitIdx.length === 0) {
+      // Wheel direct meter award (no houses)
+      hs.forEach((h) => h.classList.add('show'));
+      rollAmount(amt, 0, target, 850);
+      if (window.SOUND) { if (meterNames.length) SOUND.meterPop(); else SOUND.fanfare(Math.max(1, lvl)); }
+      celeTimers.push(setTimeout(finalize, 950));
+    } else {
+      g.houses.forEach((k, i) => {
+        const isHit = (counts[k] || 0) > 0;
+        const stepDur = isHit ? 720 : 220;
+        celeTimers.push(setTimeout(() => {
+          if ($('cele').hidden) return;
+          hs[i].classList.add('show');
+          if (isHit) {
+            hs[i].classList.add('reveal-pop');
+            const prev = running;
+            running = i === hitIdx[hitIdx.length - 1] ? target : Math.min(target, running + stepAdd[i]);
+            rollAmount(amt, prev, running, 560);
+            if (window.SOUND) SOUND.housePop(i);
+          }
+        }, tDelay));
+        tDelay += stepDur;
+      });
+      if (meterNames.length) {
+        celeTimers.push(setTimeout(() => { if (window.SOUND) SOUND.meterPop(); }, Math.max(400, tDelay - 300)));
+      }
+      celeTimers.push(setTimeout(() => {
+        finalize();
+        if (window.SOUND && wt.lvl > 0) SOUND.fanfare(wt.lvl);
+      }, tDelay + 250));
+    }
+  }
   particles(lvl);
   cele.classList.add('fshake'); setTimeout(() => cele.classList.remove('fshake'), 450);
 }
@@ -2813,7 +3265,11 @@ function wire() {
     const demo = { feature: 'Preview', winC: bet * 120, betC: bet, mult: 120, counts: { straw: 2, wood: 2, mansion: 1, palace: 1, hats: 3, saws: 1 }, meters: { grand: 0 }, recoveredTier: true, recoveredLadder: true, tierCostC: bet * 120, ladderCostC: bet * 120 };
     celebrate(demo, { game });
   };
-  $('cele').addEventListener('click', () => { if (window.AUTO && AUTO.active && AUTO.waitingFeature) return; closeCele(); });
+  $('cele').addEventListener('click', () => { if (celeRevealing) { finishCeleReveal(); return; } if (window.AUTO && AUTO.active && AUTO.waitingFeature) return; closeCele(); });
+  if ($('cele-cont')) $('cele-cont').onclick = (ev) => { ev.stopPropagation(); closeCele(); };
+  if ($('cele-skip')) $('cele-skip').onclick = (ev) => { ev.stopPropagation(); finishCeleReveal(); };
+  if ($('hdr-sound')) $('hdr-sound').onclick = toggleSound;
+  if ($('opt-sound')) $('opt-sound').onchange = (e) => { S.sound = e.target.checked; save(); syncSoundUI(); };
 
   // tags
   $('btn-reset-tags').onclick = () => ask('Reset game tags', 'Reset ' + G().short + ' meter tags to starting values? The other game is not affected.', { ok: 'Reset', cb: () => { S.tags[S.game] = G()['defaultTags'](); S.tagsUpdated[S.game] = null; save(); renderTags(); toast('Tags reset'); } });
@@ -2871,18 +3327,41 @@ const _updateFeat = updateFeat;
 updateFeat = function () { _updateFeat(); wrapMoney($('sheet-feature')); };
 wrapMoney(document.body);
 
-/* Auto-Spin progression mode: gold modal, 2s cadence, walk-away recording */
+/* Auto-Spin progression mode: 5x3 mini reels, honest win tiers, sparkline/peak, speed pill, Web Audio */
 'use strict';
-const AUTO_MS = 2000;
+function autoCadenceMs() {
+  const sp = Number(S && S.autoSpeed);
+  return (sp === 1 || sp === 2 || sp === 3 ? sp : 2) * 1000;
+}
+
+const SYM_META = {
+  WOLF: { lab: 'WOLF', cls: 's-wild' },
+  PIG1: { lab: 'PIG 1', cls: 's-pig1' },
+  PIG2: { lab: 'PIG 2', cls: 's-pig2' },
+  PIG3: { lab: 'PIG 3', cls: 's-pig3' },
+  HAT:  { lab: 'HAT',  cls: 's-hat' },
+  SAW:  { lab: 'SAW',  cls: 's-saw' },
+  TOOL: { lab: 'TOOL', cls: 's-tool' },
+  TAPE: { lab: 'TAPE', cls: 's-tape' },
+  A:    { lab: 'A',    cls: 's-hi' },
+  K:    { lab: 'K',    cls: 's-hi' },
+  Q:    { lab: 'Q',    cls: 's-lo' },
+  J:    { lab: 'J',    cls: 's-lo' },
+  '10': { lab: '10',   cls: 's-lo' },
+  '9':  { lab: '9',    cls: 's-lo' }
+};
+
 const AUTO = {
   active: false, paused: false, userPaused: false, waitingFeature: false, depleted: false,
-  n: 0, timer: null, raf: 0, remain: AUTO_MS, startedAt: 0, last: null, pill: '', sessionId: null
+  n: 0, timer: null, reelTimers: [], tickerRAF: 0, remain: 2000, startedAt: 0, last: null, pill: '', sessionId: null
 };
 window.AUTO = AUTO;
 
 function autoClearTimer() {
   if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
-  if (AUTO.raf) { cancelAnimationFrame(AUTO.raf); AUTO.raf = 0; }
+  AUTO.reelTimers.forEach(clearTimeout);
+  AUTO.reelTimers = [];
+  if (AUTO.tickerRAF) { cancelAnimationFrame(AUTO.tickerRAF); AUTO.tickerRAF = 0; }
 }
 
 function autoNet(ss) { return ss.bankC - ss.startC; }
@@ -2897,23 +3376,40 @@ function autoFeatureLabel(e) {
   const name = e.feature || 'Feature';
   const hats = (e.counts && e.counts.hats) || 0;
   if (/Free Spins/i.test(name) && hats) return 'FEATURE! ' + hats + ' Hard Hats → Free Spins';
-  if (/Buzz Saw/i.test(name)) return 'FEATURE! ' + name;
   return 'FEATURE! ' + name;
 }
 
-function autoResultHTML(e) {
+function autoResultHTML(e, displayC) {
   if (!e) return '<div class="ar-idle">Starting Auto-Spin…</div>';
+  const shownC = displayC != null ? displayC : e.winC;
   if (e.type === 'feature') {
     const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
-    return '<div class="ar-feat"><b>' + esc(autoFeatureLabel(e)) + '</b><span class="money num">+' + fmt(e.winC) + ' (' + fmtX(mult) + ')</span></div>' +
+    const wt = winTierInfo(mult);
+    const badge = wt.label ? '<span class="wt-pill wt-' + wt.id + '">' + wt.label + '</span> ' : '';
+    return '<div class="ar-feat"><b>' + badge + esc(autoFeatureLabel(e)) + '</b><span class="money num">+' + fmt(shownC) + ' (' + fmtX(mult) + ')</span></div>' +
       (e.detail ? '<div class="ar-sub">' + esc(e.detail) + '</div>' : '');
   }
   if (e.type === 'line') {
     const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
-    return '<div class="ar-line"><b>Line hit · +' + fmt(e.winC) + ' (' + fmtX(mult) + ')</b></div>' +
+    if (e.winC < e.betC) {
+      // Honest partial return (<1x) — calm muted styling, no green celebration burst
+      const netC = e.winC - e.betC;
+      return '<div class="ar-partial-row"><b>Partial return · +' + fmt(e.winC) + ' (' + fmtSigned(netC) + ' net)</b></div>' +
+        (e.lineSummary ? '<div class="ar-sub">' + esc(e.lineSummary) + '</div>' : '');
+    }
+    const wt = winTierInfo(mult);
+    const badge = wt.label ? '<span class="wt-pill wt-' + wt.id + '">' + wt.label + '</span> ' : '';
+    return '<div class="ar-line"><b>' + badge + 'Line hit · +' + fmt(shownC) + ' (' + fmtX(mult) + ')</b></div>' +
       (e.lineSummary ? '<div class="ar-sub">' + esc(e.lineSummary) + '</div>' : '');
   }
   return '<div class="ar-blank">Blank · −' + fmt(e.betC) + '</div>';
+}
+
+function autoResultClass(e) {
+  if (!e) return 'auto-result';
+  if (e.type === 'feature') return 'auto-result ar-feature';
+  if (e.type === 'line') return e.winC < e.betC ? 'auto-result ar-partial' : 'auto-result ar-line';
+  return 'auto-result ar-blank';
 }
 
 function autoProgressHTML(ss) {
@@ -2924,19 +3420,110 @@ function autoProgressHTML(ss) {
   let chair = '';
   if (ss.game === 'lots') {
     const ds = deadStreak(ss);
-    chair = '<span class="ap-chair' + (ds >= 83 ? ' bad' : ds >= 60 ? ' warn' : '') + '">Chair ' + ds + ' since feature</span>';
+    chair = '<span class="ap-chair' + (ds >= 83 ? ' bad' : ds >= 60 ? ' warn' : '') + '">Chair ' + ds + ' since feat</span>';
   }
-  return '<div class="ap-row"><span>Tier spin ' + done + ' / ' + t.spins + ' planned' + (t.walkOn ? ' · walk @' + t.walkAt : '') + '</span>' + chair + '</div>' +
+  return '<div class="ap-row"><span>Tier spin ' + done + ' / ' + t.spins + (t.walkOn ? ' · walk @' + t.walkAt : '') + '</span>' + chair + '</div>' +
     '<div class="ap-bar"><i style="width:' + pct + '%"></i>' +
     (t.walkOn ? '<em style="left:' + Math.min(99, (t.walkAt / scale) * 100) + '%"></em>' : '') + '</div>';
 }
 
-function renderAuto() {
+function buildReelsHTML(grid) {
+  let h = '';
+  for (let c = 0; c < 5; c++) {
+    h += '<div class="reel-col" data-col="' + c + '">';
+    for (let r = 0; r < 3; r++) {
+      const code = (grid && grid[c] && grid[c][r]) || '9';
+      const meta = SYM_META[code] || { lab: code, cls: 's-lo' };
+      h += '<div class="sym ' + meta.cls + '" data-c="' + c + '" data-r="' + r + '" data-sym="' + esc(code) + '">' + esc(meta.lab) + '</div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+
+function animateAutoReels(e, onDone) {
+  const reelsEl = $('auto-reels');
+  if (!reelsEl || !e || !e.grid) { if (onDone) onDone(); return; }
+  reelsEl.innerHTML = buildReelsHTML(e.grid);
+  const cols = qa('.reel-col', reelsEl);
+  const isNetWin = e.type === 'line' && e.winC >= e.betC;
+  const isFeature = e.type === 'feature';
+  const markHighlights = () => {
+    if (!e.winCells || !e.winCells.length) return;
+    if (!isNetWin && !isFeature) return; // Never flash celebratory green on <1x partial return
+    const cls = isFeature ? 'hit-feat' : 'hit-win';
+    for (const pair of e.winCells) {
+      const cell = reelsEl.querySelector('.sym[data-c="' + pair[0] + '"][data-r="' + pair[1] + '"]');
+      if (cell) cell.classList.add(cls);
+    }
+  };
+
+  if (reduced()) {
+    cols.forEach((c) => c.classList.add('stopped'));
+    markHighlights();
+    if (onDone) onDone();
+    return;
+  }
+
+  cols.forEach((c) => c.classList.add('spinning'));
+  const stagger = 105;
+  const hasTease = !!e.tease;
+  for (let c = 0; c < 5; c++) {
+    const isCol5Tease = c === 4 && hasTease;
+    if (isCol5Tease) {
+      AUTO.reelTimers.push(setTimeout(() => {
+        if (!AUTO.active) return;
+        cols[4].classList.add('tease');
+        if (window.SOUND) SOUND.tease();
+      }, stagger * 4));
+    }
+    const stopAt = stagger * (c + 1) + (isCol5Tease ? 350 : 0);
+    AUTO.reelTimers.push(setTimeout(() => {
+      if (!AUTO.active) return;
+      cols[c].classList.remove('spinning', 'tease');
+      cols[c].classList.add('stopped');
+      if (window.SOUND) SOUND.reelStop(c);
+      if (c === 4) {
+        markHighlights();
+        if (onDone) onDone();
+      }
+    }, stopAt));
+  }
+}
+
+function animateAutoWinTicker(e) {
+  const resEl = $('auto-result');
+  if (!resEl || !e) return;
+  cancelAnimationFrame(AUTO.tickerRAF);
+  if (e.type !== 'line' || e.winC < e.betC || reduced()) {
+    resEl.innerHTML = autoResultHTML(e, e.winC);
+    return;
+  }
+  const t0 = performance.now(), dur = 450, target = e.winC;
+  const tick = (now) => {
+    if (!AUTO.active) return;
+    const p = Math.min(1, (now - t0) / dur);
+    const cur = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    resEl.innerHTML = autoResultHTML(e, cur);
+    if (p < 1) AUTO.tickerRAF = requestAnimationFrame(tick);
+  };
+  AUTO.tickerRAF = requestAnimationFrame(tick);
+}
+
+function syncSpeedPills() {
+  const sp = (S && (S.autoSpeed === 1 || S.autoSpeed === 2 || S.autoSpeed === 3)) ? S.autoSpeed : 2;
+  qa('#auto-speed button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.sp) === sp)));
+}
+
+function renderAuto(skipReels) {
   const box = $('auto');
   if (!AUTO.active) { box.hidden = true; return; }
   const ss = sess();
   if (!ss && !AUTO.depleted) { box.hidden = true; return; }
   box.hidden = false;
+  syncSpeedPills();
+  syncSoundUI();
+
   const num = $('auto-num');
   num.textContent = AUTO.n ? 'SPIN #' + AUTO.n : 'AUTO-SPIN';
   num.classList.remove('pulse-gold');
@@ -2950,15 +3537,25 @@ function renderAuto() {
   if (ss) {
     const t = curTier(ss);
     const net = autoNet(ss);
+    const peakC = ss.peakC != null ? ss.peakC : ss.startC;
     $('auto-meta').innerHTML =
       '<div class="am-game">' + esc(GAMES[ss.game].short) + ' · Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · <span class="money">' + fmt(tierBetC(t)) + '</span>/spin</div>' +
       '<div class="am-money"><span>Bankroll <b class="money num">' + fmt(ss.bankC) + '</b></span>' +
-      '<span>Net <b class="money num ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '') + '">' + fmtSigned(net) + '</b></span></div>';
+      '<span>Net <b class="money num ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '') + '">' + fmtSigned(net) + '</b></span>' +
+      '<span class="peak-pill">Peak <b class="money num">' + fmt(peakC) + '</b></span></div>';
     $('auto-prog').innerHTML = autoProgressHTML(ss);
+    if ($('auto-spark')) {
+      $('auto-spark').innerHTML = sparklineSVG(ss.curve || [ss.startC], ss.startC, 260, 32);
+    }
+  }
+
+  if (!skipReels && $('auto-reels') && AUTO.last && AUTO.last.grid && !$('auto-reels').children.length) {
+    $('auto-reels').innerHTML = buildReelsHTML(AUTO.last.grid);
+    qa('#auto-reels .reel-col').forEach((c) => c.classList.add('stopped'));
   }
 
   const res = $('auto-result');
-  res.className = 'auto-result' + (AUTO.last ? ' ar-' + AUTO.last.type : '');
+  res.className = autoResultClass(AUTO.last);
   res.innerHTML = autoResultHTML(AUTO.last);
 
   const count = $('auto-count');
@@ -2974,7 +3571,7 @@ function renderAuto() {
         '<div><b class="num">' + m.spins + '</b><span>Spins</span></div>' +
         '<div><b class="num">' + m.features + '</b><span>Features</span></div>' +
         '<div><b class="money num ' + (m.netC > 0 ? 'pos' : m.netC < 0 ? 'neg' : '') + '">' + fmtSigned(m.netC) + '</b><span>Net</span></div>' +
-        '<div><b class="money num">' + fmt(m.endC) + '</b><span>Bankroll</span></div>' +
+        '<div><b class="money num">' + fmt(m.peakC) + '</b><span>Peak</span></div>' +
         '</div>' +
         '<button class="btn pri" id="auto-log">View Log Summary</button>';
       $('auto-log').onclick = () => autoFinishDepleted();
@@ -2983,22 +3580,16 @@ function renderAuto() {
     fin.hidden = true;
     count.hidden = false;
     const lab = $('auto-count-lab');
+    const spSec = (S && (S.autoSpeed === 1 || S.autoSpeed === 2 || S.autoSpeed === 3)) ? S.autoSpeed : 2;
     if (AUTO.waitingFeature) lab.textContent = 'Paused for feature celebration';
     else if (AUTO.paused && ss && ss.lock && ss.lock.kind !== 'bank') lab.textContent = 'Paused at stop rule';
     else if (AUTO.userPaused || AUTO.paused) lab.textContent = 'Paused';
-    else lab.textContent = 'Next spin in 2s…';
+    else lab.textContent = 'Next spin in ' + spSec + 's…';
   }
 
   $('auto-pause').textContent = (AUTO.userPaused || (AUTO.paused && !AUTO.waitingFeature && !(ss && ss.lock))) ? 'Resume' : 'Pause';
   $('auto-pause').disabled = AUTO.depleted || AUTO.waitingFeature;
   $('auto-walk').hidden = false;
-}
-
-function autoSetBar(frac) {
-  const bar = $('auto-bar');
-  if (!bar) return;
-  bar.style.transition = 'none';
-  bar.style.width = Math.max(0, Math.min(1, frac)) * 100 + '%';
 }
 
 function autoRunBar(ms) {
@@ -3012,9 +3603,9 @@ function autoRunBar(ms) {
 }
 
 function autoSchedule(ms) {
-  autoClearTimer();
+  if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
   if (!AUTO.active || AUTO.paused || AUTO.userPaused || AUTO.waitingFeature || AUTO.depleted) return;
-  AUTO.remain = ms == null ? AUTO_MS : ms;
+  AUTO.remain = ms == null ? autoCadenceMs() : ms;
   AUTO.startedAt = performance.now();
   autoRunBar(AUTO.remain);
   AUTO.timer = setTimeout(() => { AUTO.timer = null; autoStep(); }, AUTO.remain);
@@ -3035,19 +3626,42 @@ function autoMaybeAdvance(ss) {
   return true;
 }
 
+function pulseModalWin() {
+  const card = $('auto-card');
+  if (!card || reduced()) return;
+  card.classList.remove('win-pulse');
+  void card.offsetWidth;
+  card.classList.add('win-pulse');
+}
+
 function autoAfterResult(e) {
   const ss = sess();
   renderAll();
-  renderAuto();
-  if (e && e.type === 'feature') {
-    AUTO.waitingFeature = true;
-    AUTO.paused = true;
-    autoClearTimer();
-    renderAuto();
-    celebrate(e, ss);
-    return;
-  }
-  autoResolveStops();
+  renderAuto(true);
+  animateAutoReels(e, () => {
+    if (!AUTO.active) return;
+    if (e && e.type === 'feature') {
+      pulseModalWin();
+      AUTO.waitingFeature = true;
+      AUTO.paused = true;
+      if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
+      renderAuto(true);
+      AUTO.reelTimers.push(setTimeout(() => {
+        if (AUTO.active && AUTO.waitingFeature) celebrate(e, ss);
+      }, reduced() ? 0 : 280));
+      return;
+    }
+    if (e && e.type === 'line') {
+      if (e.winC < e.betC) {
+        if (window.SOUND) SOUND.partial();
+      } else {
+        pulseModalWin();
+        animateAutoWinTicker(e);
+        if (window.SOUND) SOUND.win(e.mult || multiple(e.winC, e.betC));
+      }
+    }
+    autoResolveStops();
+  });
 }
 
 function autoResolveStops() {
@@ -3059,27 +3673,27 @@ function autoResolveStops() {
   }
   if (ss.lock && (ss.lock.kind === 'walk' || ss.lock.kind === 'wall')) {
     AUTO.paused = true;
-    autoClearTimer();
+    if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
     walkSheetDismissed = false;
     renderAll();
-    renderAuto();
+    renderAuto(true);
     return;
   }
   if (autoMaybeAdvance(ss)) {
     renderAll();
     if (ss.lock && ss.lock.kind === 'bank') { autoShowDepleted(); return; }
   }
-  renderAuto();
+  renderAuto(true);
   if (!AUTO.userPaused) {
     AUTO.paused = false;
-    autoSchedule(AUTO_MS);
+    autoSchedule(autoCadenceMs());
   }
 }
 
 function autoStep() {
   if (!AUTO.active || AUTO.paused || AUTO.userPaused || AUTO.waitingFeature || AUTO.depleted) return;
   const ss = sess();
-  if (!sessActive() || !ss) { autoClose(false); return; }
+  if (!sessActive() || !ss) { autoClose(); return; }
   if (ss.lock) { autoResolveStops(); return; }
   const e = doSimSpin();
   if (!e) { autoResolveStops(); return; }
@@ -3095,10 +3709,11 @@ function autoShowDepleted() {
   AUTO.paused = true;
   autoClearTimer();
   renderAll();
-  renderAuto();
+  renderAuto(true);
 }
 
 function startAuto() {
+  if (window.SOUND) SOUND.unlock();
   const ss = sess();
   if (!sessActive() || !ss || ss.game !== S.game) return;
   if (ss.lock && ss.lock.kind === 'bank') {
@@ -3171,14 +3786,14 @@ function autoPauseToggle() {
   if (AUTO.userPaused) {
     AUTO.userPaused = false;
     AUTO.paused = false;
-    renderAuto();
-    autoSchedule(AUTO.remain > 200 ? AUTO.remain : AUTO_MS);
+    renderAuto(true);
+    autoSchedule(AUTO.remain > 200 ? AUTO.remain : autoCadenceMs());
   } else {
     const elapsed = performance.now() - AUTO.startedAt;
-    AUTO.remain = Math.max(200, AUTO_MS - elapsed);
+    AUTO.remain = Math.max(200, autoCadenceMs() - elapsed);
     AUTO.userPaused = true;
     AUTO.paused = true;
-    autoClearTimer();
+    if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
     const bar = $('auto-bar');
     if (bar) {
       const w = bar.getBoundingClientRect().width;
@@ -3186,7 +3801,7 @@ function autoPauseToggle() {
       bar.style.transition = 'none';
       bar.style.width = (w / parent) * 100 + '%';
     }
-    renderAuto();
+    renderAuto(true);
   }
 }
 
@@ -3224,7 +3839,6 @@ syncWalkSheet = function () {
   if (!AUTO.active) return;
   const bankLock = sess() && sess().lock && sess().lock.kind === 'bank';
   if (AUTO.depleted || bankLock) { $('sheet-walk').hidden = true; return; }
-  const ss = sess();
   if ($('lk-walk')) {
     $('lk-walk').onclick = () => { $('sheet-walk').hidden = true; autoWalkAway(); };
   }
@@ -3235,9 +3849,9 @@ syncWalkSheet = function () {
       toast('Override logged (non-compliant)');
       if (AUTO.active && !AUTO.userPaused) {
         AUTO.paused = false;
-        renderAuto();
-        autoSchedule(AUTO_MS);
-      } else renderAuto();
+        renderAuto(true);
+        autoSchedule(autoCadenceMs());
+      } else renderAuto(true);
     };
   }
   if ($('lk-next')) {
@@ -3247,9 +3861,9 @@ syncWalkSheet = function () {
       if (AUTO.active && sessActive() && !sess().lock && !AUTO.userPaused) {
         AUTO.paused = false;
         AUTO.pill = 'Advancing to Tier ' + (sess().tierIdx + 1) + ' · ' + fmt(tierBetC(curTier(sess()))) + '/spin';
-        renderAuto();
-        autoSchedule(AUTO_MS);
-      } else if (AUTO.active) renderAuto();
+        renderAuto(true);
+        autoSchedule(autoCadenceMs());
+      } else if (AUTO.active) renderAuto(true);
     };
   }
 };
@@ -3269,9 +3883,20 @@ function wireAuto() {
   $('btn-auto').onclick = () => startAuto();
   $('auto-walk').onclick = () => autoWalkAway();
   $('auto-pause').onclick = () => autoPauseToggle();
+  if ($('auto-sound')) $('auto-sound').onclick = toggleSound;
+  qa('#auto-speed button').forEach((b) => {
+    b.onclick = () => {
+      S.autoSpeed = Number(b.dataset.sp) || 2;
+      save();
+      syncSpeedPills();
+      if (AUTO.active && !AUTO.paused && !AUTO.userPaused && !AUTO.waitingFeature && !AUTO.depleted) {
+        renderAuto(true);
+        autoSchedule(autoCadenceMs());
+      }
+    };
+  });
   $('cele-auto-cont').onclick = (ev) => { ev.stopPropagation(); autoContinueAfterFeature(); };
   $('cele-auto-walk').onclick = (ev) => { ev.stopPropagation(); autoWalkAway(); };
-  // Background taps must not dismiss the celebration while Auto-Spin is waiting on it.
 }
 wireAuto();
 

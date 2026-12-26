@@ -710,6 +710,87 @@ html[data-art="off"] .artthumbs{display:none}
 :root[data-theme="light"] .lastspin.ls-feat b{color:#8C5808}
 .rngtbl td{vertical-align:top;font-size:12px;line-height:1.35}
 
+
+/* ===== Auto-Spin progression ===== */
+.runbtns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.spinbig{grid-column:1 / -1}
+#btn-auto{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,210,122,.28),rgba(212,164,55,.12));color:var(--ink);font-weight:800}
+html[data-theme="dark"] #btn-auto{color:#F6E3A8}
+@media (orientation:landscape) and (max-height:520px){
+  .runbtns{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .runbtns #btn-spin{grid-column:span 2}
+}
+.auto{position:fixed;inset:0;z-index:66;display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--sat) + 12px) calc(var(--sar) + 12px) calc(var(--sab) + 72px) calc(var(--sal) + 12px);
+  background:rgba(12,8,4,.72)}
+.auto[hidden]{display:none}
+.auto-card{width:min(440px,100%);max-height:100%;overflow:auto;border-radius:22px;padding:16px 16px 14px;
+  background:linear-gradient(180deg,#2A1E12,#1A120C);color:#FFF6E4;
+  border:3px solid #E0B44A;box-shadow:0 0 0 1px #8A6420, 0 0 28px rgba(224,180,74,.35), 0 18px 40px rgba(0,0,0,.5);
+  text-align:center}
+html[data-theme="light"] .auto-card{background:linear-gradient(180deg,#FFF8EA,#F6E7C8);color:#2B1D12}
+.auto-kicker{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#E0B44A}
+.auto-num{font-size:46px;line-height:1.05;font-weight:900;letter-spacing:1px;color:#F2D27A;margin:4px 0 8px;
+  text-shadow:0 2px 0 #8A6420, 0 0 18px rgba(242,210,122,.45)}
+html[data-theme="light"] .auto-num{color:#A87412;text-shadow:none}
+.auto-num.pulse-gold{animation:autoPulse .45s ease}
+@keyframes autoPulse{0%{transform:scale(.92);filter:brightness(1.35)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.auto-tierpill{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;
+  background:linear-gradient(180deg,#F6D27A,#D4A437);color:#2E1A05}
+.auto-meta{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.am-money{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.am-money b.pos,.af-stats b.pos{color:#62C890}
+.am-money b.neg,.af-stats b.neg{color:#F0705F}
+html[data-theme="light"] .am-money b.pos,.html[data-theme="light"] .af-stats b.pos{color:#1E7A45}
+.auto-prog{margin:10px 0 8px;text-align:left}
+.ap-row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:#E6D3B0;flex-wrap:wrap}
+html[data-theme="light"] .ap-row{color:#5A4633}
+.ap-chair.warn{color:#F0B53A}.ap-chair.bad{color:#F0705F}
+.ap-bar{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+html[data-theme="light"] .ap-bar{background:rgba(90,60,20,.15)}
+.ap-bar i{display:block;height:100%;background:linear-gradient(90deg,#D4A437,#F2D27A);border-radius:999px}
+.ap-bar em{position:absolute;top:0;bottom:0;width:2px;background:#C75E3C}
+.auto-result{min-height:64px;border-radius:14px;padding:10px 12px;margin:8px 0;background:rgba(0,0,0,.22);border:1px solid rgba(224,180,74,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:18px;font-weight:800}
+html[data-theme="light"] .auto-result{background:rgba(255,255,255,.55)}
+.auto-result.ar-line{border-color:rgba(98,200,144,.7);background:rgba(46,125,79,.22);animation:lineFlash .55s ease}
+@keyframes lineFlash{0%{box-shadow:0 0 0 0 rgba(98,200,144,.8)}100%{box-shadow:0 0 0 10px rgba(98,200,144,0)}}
+.ar-line b{color:#7DDBA4}
+html[data-theme="light"] .ar-line b{color:#1E7A45}
+.ar-feat b{color:#F2D27A}
+html[data-theme="light"] .ar-feat b{color:#8C5808}
+.ar-feat,.ar-line{display:flex;flex-direction:column;gap:2px;align-items:center}
+.ar-sub{font-size:13px;font-weight:700;opacity:.9}
+.ar-blank{color:#E6D3B0}
+html[data-theme="light"] .ar-blank{color:#5A4633}
+.auto-count-lab{font-size:13px;font-weight:800;letter-spacing:.3px;color:#F2D27A;margin-bottom:6px}
+html[data-theme="light"] .auto-count-lab{color:#8C5808}
+.auto-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+html[data-theme="light"] .auto-bar{background:rgba(90,60,20,.16)}
+.auto-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#F2D27A,#D4A437)}
+.auto-actions{display:flex;gap:8px;margin-top:12px}
+.auto-actions .btn{flex:1 1 0;min-height:44px}
+.auto-walk{border-color:#E0B44A!important;color:#F6E3A8!important;font-weight:900}
+html[data-theme="light"] .auto-walk{color:#6A4A10!important;background:#FFF4DC}
+.auto-final{margin-top:8px}
+.af-title{font-size:26px;font-weight:900;color:#F2D27A;margin-bottom:8px}
+html[data-theme="light"] .af-title{color:#8C5808}
+.af-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.af-stats div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px}
+.af-stats b{display:block;font-size:18px}
+.af-stats span{font-size:12px;opacity:.85}
+.cele-auto{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3;margin-top:6px}
+.cele-auto[hidden]{display:none}
+.cele-auto .btn{min-height:48px;min-width:150px}
+.cele-walk{background:rgba(0,0,0,.28);border:2px solid #F2D27A;color:#FFF4DC;font-weight:900}
+@media (orientation:landscape) and (max-height:520px){
+  .auto{align-items:center;padding-bottom:calc(var(--sab) + 8px)}
+  .auto-card{width:min(720px,100%);padding:10px 16px}
+  .auto-num{font-size:36px;margin:0 0 4px}
+  .auto-result{min-height:48px;margin:6px 0;font-size:16px}
+  .auto-actions{margin-top:8px}
+}
+
 </style>
 </head>
 <body>
@@ -808,6 +889,7 @@ html[data-art="off"] .artthumbs{display:none}
       <div class="lastspin" id="last-spin" aria-live="polite">Ready — tap Spin to simulate your ladder</div>
       <div class="runbtns">
         <button class="btn pri spinbig" id="btn-spin"><svg class="ico"><use href="#i-spin"/></svg> Spin ($7.50)</button>
+        <button class="btn auto-btn" id="btn-auto">Auto-Spin</button>
         <button class="btn" id="btn-batch">Batch of N spins</button>
         <button class="btn" id="btn-undo">Undo last action</button>
       </div>
@@ -992,6 +1074,29 @@ html[data-art="off"] .artthumbs{display:none}
     <div class="multb num" id="cele-mult">0.0×</div>
     <div class="rec" id="cele-rec"></div>
     <button class="btn pri cont" id="cele-cont">Continue</button>
+    <div class="cele-auto" id="cele-auto" hidden>
+      <button class="btn pri" id="cele-auto-cont">Continue Auto-Spin</button>
+      <button class="btn cele-walk" id="cele-auto-walk">Walk Away</button>
+    </div>
+  </div>
+</div>
+<div class="auto" id="auto" hidden role="dialog" aria-modal="true" aria-labelledby="auto-num">
+  <div class="auto-card">
+    <div class="auto-kicker">Auto-Spin</div>
+    <div class="auto-num" id="auto-num">SPIN #1</div>
+    <div class="auto-tierpill" id="auto-tierpill" hidden></div>
+    <div class="auto-meta" id="auto-meta"></div>
+    <div class="auto-prog" id="auto-prog"></div>
+    <div class="auto-result" id="auto-result" aria-live="polite"></div>
+    <div class="auto-count" id="auto-count">
+      <div class="auto-count-lab" id="auto-count-lab">Next spin in 2s…</div>
+      <div class="auto-bar"><i id="auto-bar"></i></div>
+    </div>
+    <div class="auto-final" id="auto-final" hidden></div>
+    <div class="auto-actions">
+      <button class="btn sm" id="auto-pause">Pause</button>
+      <button class="btn sm auto-walk" id="auto-walk">Walk Away</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -2469,7 +2574,9 @@ function renderLog() {
         w = (e.winC ? '+' + fmt(e.winC) : '—') + '<br><span class="t">' + fmt(e.bankC) + '</span>';
       } else if (e.kind === 'start') { what = 'Session start · bankroll ' + fmt(e.startC); }
       else if (e.kind === 'lock') { what = 'STOP · ' + (e.lock === 'walk' ? 'walk rule' : e.lock === 'wall' ? '83 hard wall' : 'bankroll below bet') + ' (tier ' + (e.tier + 1) + ')'; }
+      else if (e.kind === 'decision' && e.action === 'auto-next') { what = 'Auto-Spin · advanced to tier ' + (e.tier + 2); }
       else if (e.kind === 'decision') { what = 'Decision · ' + esc(e.action) + (e.compliant === false ? ' (non-compliant)' : e.compliant ? ' (compliant)' : ''); }
+      else if (e.kind === 'walkaway') { what = esc(e.phrase || 'Walked away'); w = '<span class="money">' + fmtSigned(e.netC || 0) + '</span>'; }
       else if (e.kind === 'end') { what = 'Session end' + (e.walkAway ? ' · walked away' : ''); }
       return '<li class="' + (e.type === 'feature' ? 'feature' : '') + '"><div>' + what + '<br><span class="t">' + fmtTime(e.ts) + ' · ' + esc(GAMES[e.game].short) + '</span></div><div class="w num">' + w + '</div>' +
         (e.type === 'feature' ? '<button class="btn sm replay" data-replay="' + e.id + '">Replay celebration</button>' : '') + '</li>';
@@ -2706,7 +2813,7 @@ function wire() {
     const demo = { feature: 'Preview', winC: bet * 120, betC: bet, mult: 120, counts: { straw: 2, wood: 2, mansion: 1, palace: 1, hats: 3, saws: 1 }, meters: { grand: 0 }, recoveredTier: true, recoveredLadder: true, tierCostC: bet * 120, ladderCostC: bet * 120 };
     celebrate(demo, { game });
   };
-  $('cele').addEventListener('click', closeCele);
+  $('cele').addEventListener('click', () => { if (window.AUTO && AUTO.active && AUTO.waitingFeature) return; closeCele(); });
 
   // tags
   $('btn-reset-tags').onclick = () => ask('Reset game tags', 'Reset ' + G().short + ' meter tags to starting values? The other game is not affected.', { ok: 'Reset', cb: () => { S.tags[S.game] = G()['defaultTags'](); S.tagsUpdated[S.game] = null; save(); renderTags(); toast('Tags reset'); } });
@@ -2763,6 +2870,410 @@ showTab = function (t) { _showTab(t); renderStatus(); wrapMoney(document.body); 
 const _updateFeat = updateFeat;
 updateFeat = function () { _updateFeat(); wrapMoney($('sheet-feature')); };
 wrapMoney(document.body);
+
+/* Auto-Spin progression mode: gold modal, 2s cadence, walk-away recording */
+'use strict';
+const AUTO_MS = 2000;
+const AUTO = {
+  active: false, paused: false, userPaused: false, waitingFeature: false, depleted: false,
+  n: 0, timer: null, raf: 0, remain: AUTO_MS, startedAt: 0, last: null, pill: '', sessionId: null
+};
+window.AUTO = AUTO;
+
+function autoClearTimer() {
+  if (AUTO.timer) { clearTimeout(AUTO.timer); AUTO.timer = null; }
+  if (AUTO.raf) { cancelAnimationFrame(AUTO.raf); AUTO.raf = 0; }
+}
+
+function autoNet(ss) { return ss.bankC - ss.startC; }
+
+function autoWalkPhrase(net) {
+  if (net > 0) return 'Walked away with ' + fmtSigned(net) + ' win';
+  if (net < 0) return 'Walked away at ' + fmtSigned(net);
+  return 'Walked away at ±$0.00';
+}
+
+function autoFeatureLabel(e) {
+  const name = e.feature || 'Feature';
+  const hats = (e.counts && e.counts.hats) || 0;
+  if (/Free Spins/i.test(name) && hats) return 'FEATURE! ' + hats + ' Hard Hats → Free Spins';
+  if (/Buzz Saw/i.test(name)) return 'FEATURE! ' + name;
+  return 'FEATURE! ' + name;
+}
+
+function autoResultHTML(e) {
+  if (!e) return '<div class="ar-idle">Starting Auto-Spin…</div>';
+  if (e.type === 'feature') {
+    const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
+    return '<div class="ar-feat"><b>' + esc(autoFeatureLabel(e)) + '</b><span class="money num">+' + fmt(e.winC) + ' (' + fmtX(mult) + ')</span></div>' +
+      (e.detail ? '<div class="ar-sub">' + esc(e.detail) + '</div>' : '');
+  }
+  if (e.type === 'line') {
+    const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
+    return '<div class="ar-line"><b>Line hit · +' + fmt(e.winC) + ' (' + fmtX(mult) + ')</b></div>' +
+      (e.lineSummary ? '<div class="ar-sub">' + esc(e.lineSummary) + '</div>' : '');
+  }
+  return '<div class="ar-blank">Blank · −' + fmt(e.betC) + '</div>';
+}
+
+function autoProgressHTML(ss) {
+  const t = curTier(ss);
+  const done = tierSpinsDone(ss, ss.tierIdx);
+  const scale = Math.max(t.spins, t.walkOn ? t.walkAt : 0, 1);
+  const pct = Math.min(100, (Math.min(done, scale) / scale) * 100);
+  let chair = '';
+  if (ss.game === 'lots') {
+    const ds = deadStreak(ss);
+    chair = '<span class="ap-chair' + (ds >= 83 ? ' bad' : ds >= 60 ? ' warn' : '') + '">Chair ' + ds + ' since feature</span>';
+  }
+  return '<div class="ap-row"><span>Tier spin ' + done + ' / ' + t.spins + ' planned' + (t.walkOn ? ' · walk @' + t.walkAt : '') + '</span>' + chair + '</div>' +
+    '<div class="ap-bar"><i style="width:' + pct + '%"></i>' +
+    (t.walkOn ? '<em style="left:' + Math.min(99, (t.walkAt / scale) * 100) + '%"></em>' : '') + '</div>';
+}
+
+function renderAuto() {
+  const box = $('auto');
+  if (!AUTO.active) { box.hidden = true; return; }
+  const ss = sess();
+  if (!ss && !AUTO.depleted) { box.hidden = true; return; }
+  box.hidden = false;
+  const num = $('auto-num');
+  num.textContent = AUTO.n ? 'SPIN #' + AUTO.n : 'AUTO-SPIN';
+  num.classList.remove('pulse-gold');
+  void num.offsetWidth;
+  if (AUTO.n) num.classList.add('pulse-gold');
+
+  const pill = $('auto-tierpill');
+  if (AUTO.pill) { pill.hidden = false; pill.textContent = AUTO.pill; }
+  else pill.hidden = true;
+
+  if (ss) {
+    const t = curTier(ss);
+    const net = autoNet(ss);
+    $('auto-meta').innerHTML =
+      '<div class="am-game">' + esc(GAMES[ss.game].short) + ' · Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · <span class="money">' + fmt(tierBetC(t)) + '</span>/spin</div>' +
+      '<div class="am-money"><span>Bankroll <b class="money num">' + fmt(ss.bankC) + '</b></span>' +
+      '<span>Net <b class="money num ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '') + '">' + fmtSigned(net) + '</b></span></div>';
+    $('auto-prog').innerHTML = autoProgressHTML(ss);
+  }
+
+  const res = $('auto-result');
+  res.className = 'auto-result' + (AUTO.last ? ' ar-' + AUTO.last.type : '');
+  res.innerHTML = autoResultHTML(AUTO.last);
+
+  const count = $('auto-count');
+  const fin = $('auto-final');
+  if (AUTO.depleted) {
+    count.hidden = true;
+    fin.hidden = false;
+    const src = ss || (S.history[0] || null);
+    if (src) {
+      const m = summarize(src);
+      fin.innerHTML = '<div class="af-title">Bankroll Depleted</div>' +
+        '<div class="af-stats">' +
+        '<div><b class="num">' + m.spins + '</b><span>Spins</span></div>' +
+        '<div><b class="num">' + m.features + '</b><span>Features</span></div>' +
+        '<div><b class="money num ' + (m.netC > 0 ? 'pos' : m.netC < 0 ? 'neg' : '') + '">' + fmtSigned(m.netC) + '</b><span>Net</span></div>' +
+        '<div><b class="money num">' + fmt(m.endC) + '</b><span>Bankroll</span></div>' +
+        '</div>' +
+        '<button class="btn pri" id="auto-log">View Log Summary</button>';
+      $('auto-log').onclick = () => autoFinishDepleted();
+    }
+  } else {
+    fin.hidden = true;
+    count.hidden = false;
+    const lab = $('auto-count-lab');
+    if (AUTO.waitingFeature) lab.textContent = 'Paused for feature celebration';
+    else if (AUTO.paused && ss && ss.lock && ss.lock.kind !== 'bank') lab.textContent = 'Paused at stop rule';
+    else if (AUTO.userPaused || AUTO.paused) lab.textContent = 'Paused';
+    else lab.textContent = 'Next spin in 2s…';
+  }
+
+  $('auto-pause').textContent = (AUTO.userPaused || (AUTO.paused && !AUTO.waitingFeature && !(ss && ss.lock))) ? 'Resume' : 'Pause';
+  $('auto-pause').disabled = AUTO.depleted || AUTO.waitingFeature;
+  $('auto-walk').hidden = false;
+}
+
+function autoSetBar(frac) {
+  const bar = $('auto-bar');
+  if (!bar) return;
+  bar.style.transition = 'none';
+  bar.style.width = Math.max(0, Math.min(1, frac)) * 100 + '%';
+}
+
+function autoRunBar(ms) {
+  const bar = $('auto-bar');
+  if (!bar) return;
+  bar.style.transition = 'none';
+  bar.style.width = '100%';
+  void bar.offsetWidth;
+  bar.style.transition = 'width ' + ms + 'ms linear';
+  bar.style.width = '0%';
+}
+
+function autoSchedule(ms) {
+  autoClearTimer();
+  if (!AUTO.active || AUTO.paused || AUTO.userPaused || AUTO.waitingFeature || AUTO.depleted) return;
+  AUTO.remain = ms == null ? AUTO_MS : ms;
+  AUTO.startedAt = performance.now();
+  autoRunBar(AUTO.remain);
+  AUTO.timer = setTimeout(() => { AUTO.timer = null; autoStep(); }, AUTO.remain);
+}
+
+function autoMaybeAdvance(ss) {
+  if (!ss || ss.lock) return false;
+  if (ss.tierIdx >= ss.tiers.length - 1) return false;
+  const t = curTier(ss);
+  if (tierSpinsDone(ss, ss.tierIdx) < t.spins) return false;
+  pushUndo(ss);
+  logEvent(ss, { kind: 'decision', tier: ss.tierIdx, action: 'auto-next', betC: 0, winC: 0 });
+  ss.tierIdx++;
+  refreshLock(ss);
+  save();
+  const nt = curTier(ss);
+  AUTO.pill = 'Advancing to Tier ' + (ss.tierIdx + 1) + ' · ' + fmt(tierBetC(nt)) + '/spin';
+  return true;
+}
+
+function autoAfterResult(e) {
+  const ss = sess();
+  renderAll();
+  renderAuto();
+  if (e && e.type === 'feature') {
+    AUTO.waitingFeature = true;
+    AUTO.paused = true;
+    autoClearTimer();
+    renderAuto();
+    celebrate(e, ss);
+    return;
+  }
+  autoResolveStops();
+}
+
+function autoResolveStops() {
+  const ss = sess();
+  if (!AUTO.active || !ss) return;
+  if (ss.lock && ss.lock.kind === 'bank') {
+    autoShowDepleted();
+    return;
+  }
+  if (ss.lock && (ss.lock.kind === 'walk' || ss.lock.kind === 'wall')) {
+    AUTO.paused = true;
+    autoClearTimer();
+    walkSheetDismissed = false;
+    renderAll();
+    renderAuto();
+    return;
+  }
+  if (autoMaybeAdvance(ss)) {
+    renderAll();
+    if (ss.lock && ss.lock.kind === 'bank') { autoShowDepleted(); return; }
+  }
+  renderAuto();
+  if (!AUTO.userPaused) {
+    AUTO.paused = false;
+    autoSchedule(AUTO_MS);
+  }
+}
+
+function autoStep() {
+  if (!AUTO.active || AUTO.paused || AUTO.userPaused || AUTO.waitingFeature || AUTO.depleted) return;
+  const ss = sess();
+  if (!sessActive() || !ss) { autoClose(false); return; }
+  if (ss.lock) { autoResolveStops(); return; }
+  const e = doSimSpin();
+  if (!e) { autoResolveStops(); return; }
+  AUTO.n++;
+  AUTO.last = e;
+  AUTO.pill = '';
+  haptic();
+  autoAfterResult(e);
+}
+
+function autoShowDepleted() {
+  AUTO.depleted = true;
+  AUTO.paused = true;
+  autoClearTimer();
+  renderAll();
+  renderAuto();
+}
+
+function startAuto() {
+  const ss = sess();
+  if (!sessActive() || !ss || ss.game !== S.game) return;
+  if (ss.lock && ss.lock.kind === 'bank') {
+    AUTO.active = true; AUTO.depleted = true; AUTO.paused = true; AUTO.n = 0; AUTO.last = null;
+    renderAuto();
+    return;
+  }
+  if (ss.lock) { walkSheetDismissed = false; syncWalkSheet(); return; }
+  AUTO.active = true;
+  AUTO.paused = false;
+  AUTO.userPaused = false;
+  AUTO.waitingFeature = false;
+  AUTO.depleted = false;
+  AUTO.n = 0;
+  AUTO.last = null;
+  AUTO.pill = '';
+  AUTO.sessionId = ss.id;
+  $('auto').hidden = false;
+  autoStep();
+}
+
+function autoClose() {
+  autoClearTimer();
+  AUTO.active = false;
+  AUTO.paused = false;
+  AUTO.userPaused = false;
+  AUTO.waitingFeature = false;
+  AUTO.depleted = false;
+  AUTO.pill = '';
+  if ($('auto')) $('auto').hidden = true;
+  const celeAuto = $('cele-auto');
+  if (celeAuto) celeAuto.hidden = true;
+  if ($('cele-cont')) $('cele-cont').hidden = false;
+}
+
+function autoWalkAway() {
+  autoClearTimer();
+  const ss = sess();
+  closeCele();
+  if (!ss || ss.ended) { autoClose(); return; }
+  const net = autoNet(ss);
+  const phrase = autoWalkPhrase(net);
+  logEvent(ss, { kind: 'walkaway', tier: ss.tierIdx, netC: net, phrase, betC: 0, winC: 0 });
+  const ended = endSession(true);
+  autoClose();
+  logView = ended ? ended.id : null;
+  renderAll();
+  showTab('log');
+  toast('Walked out of casino · ' + fmtSigned(net));
+}
+
+function autoFinishDepleted() {
+  autoClearTimer();
+  const ss = sess();
+  let id = null;
+  if (ss && !ss.ended) {
+    const ended = endSession(false);
+    id = ended ? ended.id : null;
+  } else if (S.history[0]) id = S.history[0].id;
+  autoClose();
+  logView = id;
+  renderAll();
+  showTab('log');
+}
+
+function autoPauseToggle() {
+  if (!AUTO.active || AUTO.depleted || AUTO.waitingFeature) return;
+  const ss = sess();
+  if (ss && ss.lock) return;
+  if (AUTO.userPaused) {
+    AUTO.userPaused = false;
+    AUTO.paused = false;
+    renderAuto();
+    autoSchedule(AUTO.remain > 200 ? AUTO.remain : AUTO_MS);
+  } else {
+    const elapsed = performance.now() - AUTO.startedAt;
+    AUTO.remain = Math.max(200, AUTO_MS - elapsed);
+    AUTO.userPaused = true;
+    AUTO.paused = true;
+    autoClearTimer();
+    const bar = $('auto-bar');
+    if (bar) {
+      const w = bar.getBoundingClientRect().width;
+      const parent = bar.parentElement.getBoundingClientRect().width || 1;
+      bar.style.transition = 'none';
+      bar.style.width = (w / parent) * 100 + '%';
+    }
+    renderAuto();
+  }
+}
+
+function autoContinueAfterFeature() {
+  if (!AUTO.active || !AUTO.waitingFeature) { closeCele(); return; }
+  closeCele();
+  AUTO.waitingFeature = false;
+  AUTO.paused = AUTO.userPaused;
+  $('cele-auto').hidden = true;
+  $('cele-cont').hidden = false;
+  autoResolveStops();
+}
+
+function syncCeleAutoButtons() {
+  const on = AUTO.active && AUTO.waitingFeature;
+  if ($('cele-auto')) $('cele-auto').hidden = !on;
+  if ($('cele-cont')) $('cele-cont').hidden = on;
+}
+
+const _celebrateAuto = celebrate;
+celebrate = function (e, ss) {
+  _celebrateAuto(e, ss);
+  syncCeleAutoButtons();
+};
+const _closeCeleAuto = closeCele;
+closeCele = function () {
+  _closeCeleAuto();
+  if ($('cele-auto')) $('cele-auto').hidden = true;
+  if ($('cele-cont')) $('cele-cont').hidden = false;
+};
+
+const _syncWalkAuto = syncWalkSheet;
+syncWalkSheet = function () {
+  _syncWalkAuto();
+  if (!AUTO.active) return;
+  const bankLock = sess() && sess().lock && sess().lock.kind === 'bank';
+  if (AUTO.depleted || bankLock) { $('sheet-walk').hidden = true; return; }
+  const ss = sess();
+  if ($('lk-walk')) {
+    $('lk-walk').onclick = () => { $('sheet-walk').hidden = true; autoWalkAway(); };
+  }
+  if ($('lk-over')) {
+    $('lk-over').onclick = () => {
+      overrideLock();
+      renderAll();
+      toast('Override logged (non-compliant)');
+      if (AUTO.active && !AUTO.userPaused) {
+        AUTO.paused = false;
+        renderAuto();
+        autoSchedule(AUTO_MS);
+      } else renderAuto();
+    };
+  }
+  if ($('lk-next')) {
+    $('lk-next').onclick = () => {
+      moveNextTier();
+      renderAll();
+      if (AUTO.active && sessActive() && !sess().lock && !AUTO.userPaused) {
+        AUTO.paused = false;
+        AUTO.pill = 'Advancing to Tier ' + (sess().tierIdx + 1) + ' · ' + fmt(tierBetC(curTier(sess()))) + '/spin';
+        renderAuto();
+        autoSchedule(AUTO_MS);
+      } else if (AUTO.active) renderAuto();
+    };
+  }
+};
+
+const _renderRunAuto = renderRun;
+renderRun = function () {
+  _renderRunAuto();
+  const b = $('btn-auto');
+  if (!b) return;
+  const ss = sess();
+  const show = !!ss && !ss.ended && ss.game === S.game;
+  b.hidden = !show;
+  b.disabled = !show || !!ss.lock || AUTO.active;
+};
+
+function wireAuto() {
+  $('btn-auto').onclick = () => startAuto();
+  $('auto-walk').onclick = () => autoWalkAway();
+  $('auto-pause').onclick = () => autoPauseToggle();
+  $('cele-auto-cont').onclick = (ev) => { ev.stopPropagation(); autoContinueAfterFeature(); };
+  $('cele-auto-walk').onclick = (ev) => { ev.stopPropagation(); autoWalkAway(); };
+  // Background taps must not dismiss the celebration while Auto-Spin is waiting on it.
+}
+wireAuto();
 
 </script>
 </body>
